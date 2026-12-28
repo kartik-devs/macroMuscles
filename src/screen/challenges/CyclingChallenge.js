@@ -3,7 +3,6 @@
     View,
     Text,
     StyleSheet,
-    SafeAreaView,
     StatusBar,
     TouchableOpacity,
     ScrollView,
@@ -12,6 +11,7 @@
     TextInput,
     Alert,
   } from 'react-native';
+  import { SafeAreaView } from 'react-native-safe-area-context';
   import { Ionicons } from '@expo/vector-icons';
   import { saveChallengeProgress, getChallengeProgress } from '../../api/challenges';
   import { getCurrentUserId } from '../../api/auth';

@@ -7,12 +7,12 @@ import {
   FlatList,
   StyleSheet,
   Alert,
-  SafeAreaView,
   StatusBar,
   ActivityIndicator,
   Image,
   ScrollView
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { pickPhoto, choosePhotoSource } from '../../utils/image';
 import { shareWorkout } from '../../api/social';
@@ -171,7 +171,7 @@ export default function ShareWorkout({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       
       <View style={styles.header}>

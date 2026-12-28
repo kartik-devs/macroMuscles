@@ -9,11 +9,11 @@ import {
   ImageBackground,
   FlatList,
   StatusBar,
-  SafeAreaView,
   Modal,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { dashboardStyles } from '../style/dashboardStyles';
 import { Ionicons } from '@expo/vector-icons';
 import { getUserProfile, getUserStatistics, updateUserStatistics, localDay } from '../api/profile';
@@ -333,7 +333,7 @@ export default function Dashboard({ navigation }) {
   };
 
   return (
-    <SafeAreaView style={[dashboardStyles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView style={[dashboardStyles.container, { backgroundColor: colors.background }]} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.background} />
       
       <ScrollView 

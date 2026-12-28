@@ -12,6 +12,7 @@ import {
   Alert,
   Animated
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getWorkoutComments, commentOnWorkout, likeComment, unlikeComment } from '../../api/social';
 import { getCurrentUserId } from '../../api/auth';
@@ -217,6 +218,7 @@ export default function Comments({ route, navigation }) {
   };
 
   return (
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
     <KeyboardAvoidingView 
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -308,6 +310,7 @@ export default function Comments({ route, navigation }) {
         onReported={(t) => setComments((prev) => prev.filter((c) => c.id !== t.id))}
       />
     </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 

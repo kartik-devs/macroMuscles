@@ -8,9 +8,9 @@ import {
   ActivityIndicator,
   StyleSheet,
   Alert,
-  SafeAreaView,
   StatusBar
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { 
   searchUsers, 
@@ -172,7 +172,7 @@ export default function Friends({ navigation }) {
       <View style={styles.userCard}>
         <View style={styles.userInfo}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{item.name.charAt(0)}</Text>
+            <Text style={styles.avatarText}>{(item.name || '?').charAt(0)}</Text>
           </View>
           <View>
             <Text style={styles.userName}>{item.name}</Text>
@@ -197,7 +197,7 @@ export default function Friends({ navigation }) {
       <View style={styles.userCard}>
         <View style={styles.userInfo}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{item.name.charAt(0)}</Text>
+            <Text style={styles.avatarText}>{(item.name || '?').charAt(0)}</Text>
           </View>
           <View>
             <Text style={styles.userName}>{item.name}</Text>
@@ -236,7 +236,7 @@ export default function Friends({ navigation }) {
       <View style={styles.userCard}>
         <View style={styles.userInfo}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{item.name.charAt(0)}</Text>
+            <Text style={styles.avatarText}>{(item.name || '?').charAt(0)}</Text>
           </View>
           <View>
             <Text style={styles.userName}>{item.name}</Text>
@@ -284,7 +284,7 @@ export default function Friends({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Friends</Text>

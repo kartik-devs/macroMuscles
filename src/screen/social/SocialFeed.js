@@ -10,9 +10,9 @@ import {
   StyleSheet,
   RefreshControl,
   Alert,
-  SafeAreaView,
   StatusBar
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getSocialFeed, likeWorkout, unlikeWorkout, commentOnWorkout } from '../../api/social';
 import { getCurrentUserId } from '../../api/auth';
@@ -155,7 +155,7 @@ export default function SocialFeed({ navigation }) {
             onPress={() => viewProfile(item.user_id)}
           >
             <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{item.user_name.charAt(0).toUpperCase()}</Text>
+              <Text style={styles.avatarText}>{(item.user_name || '?').charAt(0).toUpperCase()}</Text>
             </View>
             <View style={styles.userDetails}>
               <Text style={styles.userName}>{item.user_name}</Text>
@@ -327,7 +327,7 @@ export default function SocialFeed({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       <View style={styles.contentContainer}>
       <View style={styles.header}>

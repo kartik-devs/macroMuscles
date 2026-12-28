@@ -7,5 +7,4 @@ export const API_URL = `${SERVER_URL}/api`;
 export const PRIVACY_URL = `${SERVER_URL}/privacy`;
 export const TERMS_URL = `${SERVER_URL}/terms`;
 
-// TODO before launch: change to the inbox you'll actually read
-export const SUPPORT_EMAIL = 'support@macromuscles.app';
+export const SUPPORT_EMAIL = 'kartik711111@gmail.com';
