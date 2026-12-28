@@ -4,7 +4,7 @@
 const EFFECTIVE_DATE = 'December 18, 2026';
 
 function supportEmail() {
-  return process.env.SUPPORT_EMAIL || 'support@macromuscles.app';
+  return process.env.SUPPORT_EMAIL || 'techsupport.macromuscles@gmail.com';
 }
 
 function page(title, body) {
@@ -128,4 +128,27 @@ function termsOfUse() {
 `);
 }
 
-module.exports = { privacyPolicy, termsOfUse };
+// Support page: the App Store "Support URL"
+function supportPage() {
+  const email = supportEmail();
+  return page('Support', `
+<h1>MacroMuscles Support</h1>
+<p>Need help, found a bug, or have feedback? Email us at <a href="mailto:${email}">${email}</a> and we'll get back to you, usually within 2 business days.</p>
+
+<h2>Common questions</h2>
+<ul>
+  <li><strong>I forgot my password.</strong> On the login screen tap <em>Forgot password</em> and enter your account email. We'll send a 6-digit code that works for 15 minutes. Check your spam folder if it doesn't arrive.</li>
+  <li><strong>How are my calorie and macro targets set?</strong> From your body weight and goal (cut, maintain or bulk) in Diet &rarr; My Plan. You can edit them at any time.</li>
+  <li><strong>Why didn't my workout update my streak or body map?</strong> A workout is saved when you finish it. Guided workouts count an exercise once you've done at least half of it. Make sure you're connected to the internet when you finish.</li>
+  <li><strong>How do I report or block someone?</strong> Tap the &hellip; menu on a post, comment or profile and choose Report or Block. In the app you can also use Settings &rarr; Report a Safety Concern.</li>
+  <li><strong>How do I delete my account?</strong> Settings &rarr; Delete Account. This permanently removes your account and all of your data.</li>
+</ul>
+
+<h2>Health notice</h2>
+<p>MacroMuscles provides general fitness and nutrition information, not medical advice. Talk to a doctor before starting a new diet or exercise program.</p>
+
+<p class="muted"><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a></p>
+`);
+}
+
+module.exports = { privacyPolicy, termsOfUse, supportPage };

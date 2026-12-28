@@ -6,6 +6,7 @@ export const API_URL = `${SERVER_URL}/api`;
 // Public pages required by the App Store (also linked from Register and Settings)
 export const PRIVACY_URL = `${SERVER_URL}/privacy`;
 export const TERMS_URL = `${SERVER_URL}/terms`;
+export const SUPPORT_URL = `${SERVER_URL}/support`;
 
-// TODO before launch: change to the inbox you'll actually read
-export const SUPPORT_EMAIL = 'support@macromuscles.app';
+// Where Help & Support and safety reports go. Switch to an address on your own domain once you have one.
+export const SUPPORT_EMAIL = 'techsupport.macromuscles@gmail.com';
