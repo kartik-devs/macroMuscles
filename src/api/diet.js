@@ -54,13 +54,22 @@ export const getUserGoal = async (userId) => {
 
 const toError = (error) => (error.response ? error.response.data : { message: 'Network error' });
 
+// The server answers an unknown route with 404 { message: 'Not found' }. For food logging that
+// means the backend running is older than this app, so say that instead of a bare "Not found".
+const foodLogError = (error) => {
+  if (error.response?.status === 404 && error.response.data?.message === 'Not found') {
+    return { message: 'Food logging isn\u2019t available on the server yet. The backend needs to be redeployed.' };
+  }
+  return toError(error);
+};
+
 // { date, entries: [{ _id, meal, name, calories, protein, carbs, fat }], totals, target_calories }
 export const getFoodLog = async (userId, date) => {
   try {
     const response = await axios.get(`${API_URL}/food-log/${userId}/${date}`);
     return response.data;
   } catch (error) {
-    throw toError(error);
+    throw foodLogError(error);
   }
 };
 
@@ -70,7 +79,7 @@ export const getFoodSummary = async (userId, end, days = 7) => {
     const response = await axios.get(`${API_URL}/food-log/${userId}/summary`, { params: { end, days } });
     return response.data;
   } catch (error) {
-    throw toError(error);
+    throw foodLogError(error);
   }
 };
 
@@ -80,7 +89,7 @@ export const getRecentFoods = async () => {
     const response = await axios.get(`${API_URL}/food-log/recent`);
     return response.data;
   } catch (error) {
-    throw toError(error);
+    throw foodLogError(error);
   }
 };
 
@@ -90,7 +99,7 @@ export const addFoodEntry = async (entry) => {
     const response = await axios.post(`${API_URL}/food-log`, entry);
     return response.data;
   } catch (error) {
-    throw toError(error);
+    throw foodLogError(error);
   }
 };
 
@@ -99,6 +108,6 @@ export const deleteFoodEntry = async (id) => {
     const response = await axios.delete(`${API_URL}/food-log/${id}`);
     return response.data;
   } catch (error) {
-    throw toError(error);
+    throw foodLogError(error);
   }
 };

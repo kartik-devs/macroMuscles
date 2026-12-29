@@ -9,7 +9,7 @@ const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
 const db = require('./lib/db');
 const { sendEmail, verifyEmail } = require('./lib/email');
-const { privacyPolicy, termsOfUse } = require('./lib/legal');
+const { privacyPolicy, termsOfUse, supportPage } = require('./lib/legal');
 const { adminPage } = require('./lib/adminPage');
 const { groupsForName, cleanGroups, isCardio } = require('./lib/muscles');
 const {
@@ -319,8 +319,15 @@ function requireAdmin(req, res, next) {
 app.get('/', (req, res) => res.type('text').send('MacroMuscles API'));
 app.get('/privacy', (req, res) => res.type('html').send(privacyPolicy()));
 app.get('/terms', (req, res) => res.type('html').send(termsOfUse()));
+app.get('/support', (req, res) => res.type('html').send(supportPage()));
 app.get('/admin', (req, res) => res.type('html').send(adminPage()));
-app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'Server is running' }));
+// commit: the deployed git commit (Render sets RENDER_GIT_COMMIT), to confirm which build is live
+app.get('/api/health', (req, res) => res.json({
+  status: 'ok',
+  message: 'Server is running',
+  commit: (process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null,
+  features: ['food-log']
+}));
 
 // ---------------------------------------------------------------------------
 // Public auth routes
